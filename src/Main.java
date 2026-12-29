@@ -2,7 +2,6 @@ import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
-        // 1. Create 4 patients (both parameterized and no-arg constructors)
         Patient p1 = new Patient("Aruzhan Serik", 24, "Flu", 5000.0);
         Patient p2 = new Patient("Timur Alimov", 38, "Sprained Ankle", 12000.0);
         Patient p3 = new Patient("Dias Nurbek", 31, "Asthma", 8000.0);
@@ -12,7 +11,6 @@ public class Main {
         p4.setDiagnosis("Migraine");
         p4.addCharge(3500.0);
 
-        // 2. Create 4 doctors (both parameterized and no-arg constructors)
         Doctor d1 = new Doctor("Dr. Arman Nurlan", 45, "Cardiology", 450000.0);
         Doctor d2 = new Doctor("Dr. Elena Kim", 34, "Neurology", 420000.0);
         Doctor d3 = new Doctor("Dr. Madina Sadykova", 41, "Pulmonology", 435000.0);
@@ -22,32 +20,27 @@ public class Main {
         d4.setSpecialization("Orthopedics");
         d4.setSalary(480000.0);
 
-        // 3. Store objects in arrays
         Patient[] patients = {p1, p2, p3, p4};
         Doctor[] doctors = {d1, d2, d3, d4};
         Person[] people = {p1, p2, p3, p4, d1, d2, d3, d4};
 
-        // 4. Create 3 departments (Aggregation: reusing existing Doctor references)
         Department dep1 = new Department("Internal Medicine", new Doctor[]{d1, d3});
         Department dep2 = new Department("Neurology Center", new Doctor[]{d2});
         Department dep3 = new Department("Surgery & Orthopedics", new Doctor[]{d1, d4});
         Department[] departments = {dep1, dep2, dep3};
 
-        // 5. Create 4 appointments (Association + Composition: reusing existing Patient & Doctor references)
         Appointment a1 = new Appointment(p1, d1, "2026-12-30", "10:00", "Room 101");
         Appointment a2 = new Appointment(p2, d4, "2026-12-30", "11:30", "Room 204");
         Appointment a3 = new Appointment(p3, d3, "2026-12-31", "13:00", "Room 108");
         Appointment a4 = new Appointment(p4, d2, "2026-12-31", "14:30", "Room 305");
         Appointment[] appointments = {a1, a2, a3, a4};
 
-        // 6. Polymorphism demo using Person[]
-        System.out.println("=== ALL PEOPLE (POLYMORPHISM DEMO) ===");
+        System.out.println("--- All People ---");
         for (int i = 0; i < people.length; i++) {
             people[i].displayInfo();
         }
 
-        // 7. Demonstrate shared reference: updating a doctor updates the appointment
-        System.out.println("\n=== SHARED REFERENCE DEMO (DOCTOR UPDATE) ===");
+        System.out.println("\\n--- Doctor Update Check ---");
         System.out.println("Before updating Dr. Arman Nurlan:");
         a1.displayInfo();
 
@@ -56,7 +49,6 @@ public class Main {
         System.out.println("After updating Dr. Arman Nurlan:");
         a1.displayInfo();
 
-        // 8. Console Menu
         Scanner scanner = new Scanner(System.in);
         boolean running = true;
 
