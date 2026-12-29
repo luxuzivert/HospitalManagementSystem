@@ -14,10 +14,12 @@ Java OOP console application modeling hospital entities (`Person`, `Patient`, `D
 ## UML Diagram
 Located in `docs/uml.png`.
 
+![UML Class Diagram](docs/uml.png)
+
 ## Test Scenarios
 | Test Scenario | Input | Expected Result | Actual Result |
 | :--- | :--- | :--- | :--- |
-| Create patient and doctor objects | 4 patients, 4 doctors created at startup | Unique IDs 1–8 across both subclasses | Passed (IDs 1–8 assigned sequentially) |
+| Create patient and doctor objects | 4 patients, 3 doctors created at startup | Unique IDs 1–7 across both subclasses | Passed (IDs 1–7 assigned sequentially) |
 | Invalid name, age or salary | Blank name, age -5 or 150, negative salary | Safe constructor default or unchanged existing value | Passed (defaults used / setter returned false) |
 | Charge 2000 to balance 5000 | Option 6 → ID `1`, amount `2000` | Balance becomes `7000.0` | Passed (`7000.0`) |
 | Pay 3000 from balance 7000 | Option 7 → ID `1`, amount `3000` | Balance becomes `4000.0` | Passed (`4000.0`) |
